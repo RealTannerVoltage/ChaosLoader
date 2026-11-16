@@ -1,6 +1,15 @@
 # Compiled class file
 *.class
 
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Development run directories
+run/
+run-data/
+
 # Log file
 *.log
 

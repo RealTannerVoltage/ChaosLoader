@@ -1,0 +1,38 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+base {
+    archivesName = 'chaosloader-neoforge'
+}
+
+neoForge {
+    version = '26.3.0.103'
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        chaosloader {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation project(':common')
+}
+
+jar {
+    dependsOn ':common:classes'
+    from project(':common').layout.buildDirectory.dir('classes/java/main')
+}

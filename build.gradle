@@ -1,0 +1,25 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = 'io.github.realtannervoltage'
+    version = '0.1.0'
+}
+
+tasks.named('build') {
+    dependsOn subprojects.collect { "${it.path}:build" }
+}
+
+subprojects {
+    plugins.withId('java') {
+        java {
+            toolchain.languageVersion = JavaLanguageVersion.of(25)
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.release = 25
+            options.encoding = 'UTF-8'
+        }
+    }
+}
